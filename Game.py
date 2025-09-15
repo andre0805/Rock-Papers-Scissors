@@ -1,7 +1,7 @@
 from Configurator import *
 import random
 
-class Game():
+class Game:
     def __init__(self):
         self.clock = pygame.time.Clock()
 
@@ -26,7 +26,7 @@ class Game():
         self.computerHandImageIndex = 0  # Označava trenutno prkazanu sličicu računala
         self.animationFinished = False  # Boolean je li animacija partije gotova
 
-        self.drawnButtonRectangle = False;
+        self.drawnButtonRectangle = False
 
         loadData()  # Učitava pygame i neke osnovne podatke za korištenje tog modula
 
@@ -45,7 +45,8 @@ class Game():
 
     # ------------------------ MAIN PETLJA ------------------------ #
     def main(self):
-        #pygame.mixer.music.play(-1)
+        pygame.mixer.music.play(-1)
+
         while self.run:
             self.clock.tick(framerate)  # Postavlja framerate igre
 
@@ -59,13 +60,13 @@ class Game():
                 # Dohvaća poziciju kursora kada igrač klikne na kamen, škare ili papir
                 if event.type == pygame.MOUSEBUTTONDOWN and self.playerChoice == "None":
                     mouseX, mouseY = pygame.mouse.get_pos()
-                    if (mouseX >= 32 and mouseX <= 190 and mouseY >= 295 and mouseY <= 465):
+                    if 32 <= mouseX <= 190 and 295 <= mouseY <= 465:
                         self.playerChoice = "Rock"
                         self.drawButtonRectangle(32, 295, 190, 465, (252, 45, 241))
-                    elif (mouseX >= 277 and mouseX <= 456 and mouseY >= 247 and mouseY <= 465):
+                    elif 277 <= mouseX <= 456 and 247 <= mouseY <= 465:
                         self.playerChoice = "Paper"
                         self.drawButtonRectangle(277, 247, 456, 465, (0, 223, 184))
-                    elif (mouseX >= 581 and mouseX <= 734 and mouseY >= 230 and mouseY <= 465):
+                    elif 581 <= mouseX <= 734 and 230 <= mouseY <= 465:
                         self.playerChoice = "Scissors"
                         self.drawButtonRectangle(582, 230, 733, 465, (11, 124, 235))
                     else:
@@ -87,7 +88,7 @@ class Game():
             #  Igrač je kliknuo tipku ENTER
             if keys[pygame.K_RETURN]:
                 pygame.time.delay(200)
-                if (self.gameStarted):
+                if self.gameStarted:
                     self.isPlaying = True
                 self.gameStarted = True
 
@@ -123,13 +124,13 @@ class Game():
 
     # Prikazuje pygame prozor i objekte u njemu
     def redrawWindow(self):
-        if (self.gameStarted):
+        if self.gameStarted:
             self.drawInstructionsWindow()  # Prikazuje upute igre
 
-        if (self.isPlaying):
+        if self.isPlaying:
             self.drawChooseHandWindow()  # Prikazuje prozor za odabir ruke
 
-        if (self.playerDidChoose):
+        if self.playerDidChoose:
             self.drawWindowBattle()  # Prikaz krajnjeg dijela igre (animacija, ishod, rezultat)
 
         pygame.display.update()  # Ažurira prozor kako bi se vidjele napravljene promjene
@@ -151,7 +152,7 @@ class Game():
         # Prikazuje pomoćni tekst za odabir ruke
         chooseHandText = font1.render("Choose rock, paper or scissors", True, white)
         window.blit(chooseHandText, (400 - chooseHandText.get_width() // 2, self.yPositionOfChoseText))
-        if (self.yPositionOfChoseText < 50):
+        if self.yPositionOfChoseText < 50:
             self.yPositionOfChoseText += 2  # Animacija pomoćnog teksta
 
     #  Prikaz krajnjeg dijela igre (animacija, ishod, rezultat)  #
@@ -164,24 +165,24 @@ class Game():
         self.animateBattle()  # Animiranje sličica ruke igrača i računala
 
         # Animacija je došla do kraja
-        if (self.playerHandImageIndex == 7):
+        if self.playerHandImageIndex == 7:
             self.showBattleResult()  # Prikazuje tekst s ishodom partije
 
     #  Prikazivanje pomoćnih tekstova i njihova animacija  #
     def drawTitleText(self):
         youText = font1.render("You", True, white)
         window.blit(youText, (400 - 250, self.yPositionOfYouText))
-        if (self.yPositionOfYouText < 50):
+        if self.yPositionOfYouText < 50:
             self.yPositionOfYouText += 2
 
         vsText = font1Italic.render("VS", True, white)
         window.blit(vsText, (400 - vsText.get_width() // 2, self.yPositionOfVsText))
-        if (self.yPositionOfVsText < 50):
+        if self.yPositionOfVsText < 50:
             self.yPositionOfVsText += 2
 
         computerText = font1.render("Computer", True, white)
         window.blit(computerText, (400 + 120, self.yPositionOfComputerText))
-        if (self.yPositionOfComputerText < 50):
+        if self.yPositionOfComputerText < 50:
             self.yPositionOfComputerText += 2
 
     #  Animiranje sličica ruke igrača i računala  #
@@ -227,7 +228,7 @@ class Game():
 
     #  Izračun ishoda igre  #
     def calculateBattleResult(self):
-        if (self.playerChoice == self.computerChoice):
+        if self.playerChoice == self.computerChoice:
             return "It's a tie!"
         else:
             if (self.playerChoice == "Rock" and self.computerChoice == "Scissors"
@@ -240,6 +241,7 @@ class Game():
                   or self.playerChoice == "Paper" and self.computerChoice == "Scissors"):
                 self.computerScore += 1
                 return "You lose!"
+            return None
 
     #  Nasumično generiranje odabira računala  #
     def generateComputerChoice(self):

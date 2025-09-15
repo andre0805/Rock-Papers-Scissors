@@ -19,7 +19,7 @@ font2Italic = pygame.font.SysFont("arial", 28, False, True)
 
 window = pygame.display.set_mode((800, 800))  # Definira pygame prozor i njegove dimenzije
 
-backgroundTrack = pygame.mixer.music.load('Multimedia/Music/BackgroundTrack.wav')  # Import pozadinske melodije
+pygame.mixer.music.load('Multimedia/Music/BackgroundTrack.wav')  # Import pozadinske melodije
 pygame.mixer.music.set_volume(0.3)  # Razina zvuka pozadinske melodije
 
 def loadData():
